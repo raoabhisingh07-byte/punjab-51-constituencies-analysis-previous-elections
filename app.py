@@ -148,7 +148,7 @@ map_df["lon"] = map_df["Constituency_No"].map(lambda x: CONSTITUENCY_COORDS.get(
 map_df = map_df.dropna(subset=["lat", "lon"]).copy()
 
 if not map_df.empty:
-    fig_map = px.scatter_mapbox(
+    fig_map = px.scatter_map(
         map_df,
         lat="lat",
         lon="lon",
@@ -174,7 +174,7 @@ if not map_df.empty:
         },
         zoom=7,
         center={"lat": 31.38, "lon": 75.50},
-        mapbox_style="carto-positron",
+        map_style="carto-positron",
         height=550,
     )
     fig_map.update_layout(margin={"r": 0, "t": 10, "l": 0, "b": 0})
