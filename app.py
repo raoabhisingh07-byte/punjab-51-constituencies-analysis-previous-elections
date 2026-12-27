@@ -13,7 +13,6 @@ st.set_page_config(
 # Covers the 29 constituencies extracted from Page 1 of the INC PDF.
 # You can add the remaining 22 coordinates here once you add them to your Excel file.
 CONSTITUENCY_COORDS = {
-    CONSTITUENCY_COORDS = {
     1:   (32.3175, 75.6050),  # Sujanpur
     2:   (32.2260, 75.4680),  # Bhoa (SC)
     3:   (32.2643, 75.6421),  # Pathankot
@@ -132,8 +131,6 @@ CONSTITUENCY_COORDS = {
     116: (30.1480, 76.1920),  # Samana
     117: (29.9460, 76.0460),  # Shutrana (SC)
 }
-}
-
 PARTY_COLORS = {
     "INC": "#19AAED",
     "AAP": "#009999",
