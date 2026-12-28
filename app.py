@@ -399,18 +399,18 @@ with col_h2:
     )
 import plotly.graph_objects as go
 
-st.markdown(f"### 🗺️ Detailed Village & Town Map — {selected_ac_name} (#{selected_ac_no})")
+st.markdown(f"### 🗺️ Detailed Village & Town Map — {selected_name} (#{selected_no})")
 st.caption("Zoom in or pan around to view all villages, towns, and road networks in this constituency.")
 
-if selected_ac_no in CONSTITUENCY_COORDS:
-    lat, lon = CONSTITUENCY_COORDS[selected_ac_no]
+if selected_no in CONSTITUENCY_COORDS:
+    lat, lon = CONSTITUENCY_COORDS[selected_no]
 
     detail_fig = go.Figure(go.Scattermapbox(
         lat=[lat],
         lon=[lon],
         mode="markers+text",
         marker=go.scattermapbox.Marker(size=14, color="#E63946"),
-        text=[f"{selected_ac_name} (#{selected_ac_no})"],
+        text=[f"{selected_name} (#{selected_no})"],
         textposition="top center",
         hoverinfo="text"
     ))
