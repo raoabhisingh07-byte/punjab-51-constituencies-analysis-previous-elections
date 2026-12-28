@@ -405,21 +405,21 @@ st.caption("Zoom in or pan around to view all villages, towns, and road networks
 if selected_no in CONSTITUENCY_COORDS:
     lat, lon = CONSTITUENCY_COORDS[selected_no]
 
-    detail_fig = go.Figure(go.Scattermapbox(
+    detail_fig = go.Figure(go.Scattermap(
         lat=[lat],
         lon=[lon],
         mode="markers+text",
-        marker=go.scattermapbox.Marker(size=14, color="#E63946"),
+        marker=go.scattermap.Marker(size=14, color="#E63946"),
         text=[f"{selected_name} (#{selected_no})"],
         textposition="top center",
-        hoverinfo="text"
+        hoverinfo="text",
     ))
 
     detail_fig.update_layout(
-        mapbox=dict(
+        map=dict(
             style="open-street-map",
             center=dict(lat=lat, lon=lon),
-            zoom=10.8,  # Shows surrounding villages & towns automatically
+            zoom=10.8,
         ),
         margin=dict(l=0, r=0, t=0, b=0),
         height=480,
