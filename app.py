@@ -168,29 +168,16 @@ def load_data():
     raw = pd.read_excel(file_path, sheet_name="All_Candidates_Raw")
     return summary, party_matrix, raw
 
-punjab_svg = """
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="42" height="42" style="vertical-align: middle; margin-right: 10px; flex-shrink: 0;">
-  <defs>
-    <linearGradient id="pbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF9933"/>
-      <stop offset="50%" stop-color="#19AAED"/>
-      <stop offset="100%" stop-color="#138808"/>
-    </linearGradient>
-  </defs>
-  <path d="M52,6 L63,14 L70,28 L82,36 L88,48 L79,60 L82,72 L72,82 L58,88 L46,94 L38,86 L28,84 L18,74 L12,62 L18,50 L26,42 L22,30 L34,20 L42,10 Z"
-        fill="url(#pbGrad)" stroke="#1D3557" stroke-width="3" stroke-linejoin="round"/>
-  <circle cx="54" cy="48" r="4" fill="#FFFFFF" stroke="#1D3557" stroke-width="1.5"/>
-</svg>
-"""
-
-st.markdown(f"""
-<div style="display: flex; align-items: center; margin-bottom: 0.4rem;">
-  {punjab_svg}
-  <h1 style="margin: 0; padding: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 2.2rem; line-height: 1.2;">
-    Punjab Congress Constituencies — Election Analytics Dashboard
-  </h1>
-</div>
-""", unsafe_allow_html=True)
+col_logo, col_heading = st.columns([0.07, 0.93], vertical_alignment="center")
+with col_logo:
+    st.image("punjab_icon.png", width=48)
+with col_heading:
+    st.markdown(
+        "<h1 style=\"margin:0; padding:0; font-family:'Playfair Display', Georgia, serif; "
+        "font-weight:700; font-size:2.2rem; line-height:1.15;\">"
+        "Punjab Congress Constituencies — Election Analytics Dashboard</h1>",
+        unsafe_allow_html=True,
+    )
 st.caption("Front-page voter overview, interactive constituency map, and deep-dive margin/buffer candidate analysis.")
 
 try:
