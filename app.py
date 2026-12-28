@@ -397,3 +397,34 @@ with col_h2:
         use_container_width=True,
         hide_index=True
     )
+import plotly.graph_objects as go
+
+st.markdown(f"### 🗺️ Detailed Village & Town Map — {selected_ac_name} (#{selected_ac_no})")
+st.caption("Zoom in or pan around to view all villages, towns, and road networks in this constituency.")
+
+if selected_ac_no in CONSTITUENCY_COORDS:
+    lat, lon = CONSTITUENCY_COORDS[selected_ac_no]
+
+    detail_fig = go.Figure(go.Scattermapbox(
+        lat=[lat],
+        lon=[lon],
+        mode="markers+text",
+        marker=go.scattermapbox.Marker(size=14, color="#E63946"),
+        text=[f"{selected_ac_name} (#{selected_ac_no})"],
+        textposition="top center",
+        hoverinfo="text"
+    ))
+
+    detail_fig.update_layout(
+        mapbox=dict(
+            style="open-street-map",
+            center=dict(lat=lat, lon=lon),
+            zoom=10.8,  # Shows surrounding villages & towns automatically
+        ),
+        margin=dict(l=0, r=0, t=0, b=0),
+        height=480,
+    )
+
+    st.plotly_chart(detail_fig, use_container_width=True)
+else:
+    st.info("Coordinates for this constituency are not available yet.")
