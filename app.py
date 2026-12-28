@@ -12,16 +12,20 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap');
 
-/* Major Dashboard Headings */
-h1, h2, h3, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {
+/* Force Playfair Display on ALL Streamlit headings */
+[data-testid="stHeading"] *,
+[data-testid="stMarkdownContainer"] h1,
+[data-testid="stMarkdownContainer"] h2,
+[data-testid="stMarkdownContainer"] h3,
+h1, h2, h3, h1 span, h2 span, h3 span {
     font-family: 'Playfair Display', Georgia, serif !important;
     font-weight: 700 !important;
     letter-spacing: -0.3px;
 }
 
-/* Clean Sans-Serif for Metrics, Labels & Body */
-body, p, div, label, span {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+/* Keep Inter for body text, labels & metrics */
+body, p, label, [data-testid="stMetricValue"], [data-testid="stMetricLabel"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 </style>
 """, unsafe_allow_html=True)
