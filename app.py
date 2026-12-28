@@ -8,7 +8,23 @@ st.set_page_config(
     page_icon="🗺️",
     layout="wide"
 )
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap');
 
+/* Major Dashboard Headings */
+h1, h2, h3, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.3px;
+}
+
+/* Clean Sans-Serif for Metrics, Labels & Body */
+body, p, div, label, span {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+</style>
+""", unsafe_allow_html=True)
 # --- Approximate Coordinates (Lat, Lon) for Punjab Constituencies ---
 # Covers the 29 constituencies extracted from Page 1 of the INC PDF.
 # You can add the remaining 22 coordinates here once you add them to your Excel file.
